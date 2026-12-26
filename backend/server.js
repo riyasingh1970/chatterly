@@ -35,11 +35,13 @@ const dbUrl = process.env.ATLASDB_URL;
 // CORS - before session and routes
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://chatterly-frontend-my0u.onrender.com",
+    ],
     credentials: true,
   }),
 );
-
 // Body parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
